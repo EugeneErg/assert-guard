@@ -14,13 +14,16 @@ use function PHPStan\Testing\assertType;
 /**
  * What PHPStan knows of a value after a guard, and of what the guard returns. Psalm reads the same annotations.
  */
-function narrowed(mixed $a, mixed $b, mixed $c, mixed $d, mixed $e, ?DateTimeImmutable $date, int $limit): void
+function narrowed(mixed $a, mixed $b, mixed $c, mixed $d, mixed $e, mixed $l, ?DateTimeImmutable $date, int $limit): void
 {
     assertType('int', Guard::int($a));
     assertType('int', $a);
 
     Guard::instanceOf($b, Countable::class, 'b');
     assertType('Countable', $b);
+
+    assertType('list<mixed>', Guard::list($l));
+    assertType('list<mixed>', $l);
 
     assertType('non-empty-string', Guard::email($c));
     assertType('non-empty-string', $c);

@@ -36,11 +36,11 @@ The last argument is the name for the message; without it the message says `valu
 
 | | |
 |---|---|
-| Types | `string` `int` `float` `bool` `array` `object` `iterable` `callable` `numeric` `notNull` `instanceOf` `classString` |
+| Types | `string` `int` `float` `bool` `array` `list` `object` `iterable` `callable` `numeric` `notNull` `instanceOf` `classString` |
 | Comparison | `equal` `in` `lessThan` `lessThanOrEqual` `greaterThan` `greaterThanOrEqual` `between` `positive` `negative` `multipleOf` |
 | Sizes | `length` `count` `notEmpty` `unique` |
-| Strings | `notBlank` `startsWith` `endsWith` `contains` `regex` |
-| Formats | `email` `uuid` `url` `dateFormat` `ip` `hostname` `uri` `uriReference` `date` `dateTime` `time` `duration` `jsonPointer` `json` `base64` `ulid` `macAddress` `timezone` `alpha` `alphanumeric` `digits` `lowercase` `uppercase` `slug` `hexColor` `semver` `countryCode` `currencyCode` `languageCode` `iban` `luhn` `isbn` |
+| Strings | `notBlank` `startsWith` `endsWith` `contains` `regex` `encoding` |
+| Formats | `email` `uuid` `url` `dateFormat` `ip` `cidr` `hostname` `uri` `uriReference` `date` `dateTime` `time` `duration` `jsonPointer` `json` `base64` `ulid` `macAddress` `timezone` `alpha` `alphanumeric` `digits` `lowercase` `uppercase` `slug` `hexColor` `semver` `countryCode` `currencyCode` `languageCode` `iban` `bic` `luhn` `isbn` |
 | Any rule | `that` |
 
 Types are strict: `Guard::int('5')` refuses. `Guard::length($name, 1, 100)` and `Guard::count($items, 1)` take the least and the most.
