@@ -1,0 +1,6 @@
+<?xml version="1.0"?>
+<psalm xmlns="https://getpsalm.org/schema/config" errorLevel="1" resolveFromConfigFile="true" autoloader="../../vendor/autoload.php" findUnusedCode="false" findUnusedBaselineEntry="false">
+    <projectFiles>
+        <file name="types.php"/>
+    </projectFiles>
+</psalm>

@@ -1,0 +1,35 @@
+{
+    "$schema": "vendor/infection/infection/resources/schema.json",
+    "source": {
+        "directories": ["src"]
+    },
+    "timeout": 10,
+    "logs": {
+        "text": "var/infection/infection.log",
+        "summary": "var/infection/summary.log"
+    },
+    "tmpDir": "var/infection",
+    "mutators": {
+        "@default": true,
+        // no size is less than 0, so a bound of -1 by default refuses as little
+        "DecrementInteger": {
+            "ignore": ["EugeneErg\\AssertGuard\\Guard::length", "EugeneErg\\AssertGuard\\Guard::count"]
+        },
+        // the type and the empty string are for PHPStan: the rule after them refuses the same
+        "LogicalOr": {
+            "ignore": ["EugeneErg\\AssertGuard\\Guard::digits", "EugeneErg\\AssertGuard\\Guard::filled"]
+        },
+        "LogicalAndAllSubExprNegation": {
+            "ignore": ["EugeneErg\\AssertGuard\\Guard::multipleOf"]
+        },
+        // numbers are compared without a rule for speed alone
+        "LogicalAnd": {
+            "ignore": ["EugeneErg\\AssertGuard\\Guard::areNumbers"]
+        },
+        "TrueValue": {
+            "ignore": ["EugeneErg\\AssertGuard\\Guard::areNumbers"]
+        }
+    },
+    "minMsi": 100,
+    "minCoveredMsi": 100
+}
