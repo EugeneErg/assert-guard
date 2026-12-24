@@ -41,6 +41,7 @@ final class GuardTest extends TestCase
         'isBool' => 'bool()',
         'isNull' => 'notNull(); null alone is no argument',
         'isArray' => 'array()',
+        'isList' => 'list()',
         'isObject' => 'object()',
         'isIterable' => 'iterable()',
         'isCallable' => 'callable()',
@@ -95,6 +96,8 @@ final class GuardTest extends TestCase
         yield 'bool' => [static fn(mixed $value, ?string $name): mixed => Guard::bool($value, $name), Assert::isBool(Assert::value())];
 
         yield 'array' => [static fn(mixed $value, ?string $name): mixed => Guard::array($value, $name), Assert::isArray(Assert::value())];
+
+        yield 'list' => [static fn(mixed $value, ?string $name): mixed => Guard::list($value, $name), Assert::isList(Assert::value())];
 
         yield 'object' => [static fn(mixed $value, ?string $name): mixed => Guard::object($value, $name), Assert::isObject(Assert::value())];
 
@@ -260,6 +263,18 @@ final class GuardTest extends TestCase
 
         yield 'url of ftp' => [static fn(mixed $value, ?string $name): mixed => Guard::url($value, ['ftp'], $name), Assert::url(Assert::value(), ['ftp'])];
 
+        yield 'cidr' => [static fn(mixed $value, ?string $name): mixed => Guard::cidr($value, name: $name), Assert::cidr(Assert::value())];
+
+        yield 'cidr 4' => [static fn(mixed $value, ?string $name): mixed => Guard::cidr($value, 4, $name), Assert::cidr(Assert::value(), 4)];
+
+        yield 'cidr 6' => [static fn(mixed $value, ?string $name): mixed => Guard::cidr($value, 6, $name), Assert::cidr(Assert::value(), 6)];
+
+        yield 'bic' => [static fn(mixed $value, ?string $name): mixed => Guard::bic($value, $name), Assert::bic(Assert::value())];
+
+        yield 'encoding' => [static fn(mixed $value, ?string $name): mixed => Guard::encoding($value, name: $name), Assert::encoding(Assert::value())];
+
+        yield 'encoding ASCII' => [static fn(mixed $value, ?string $name): mixed => Guard::encoding($value, 'ASCII', $name), Assert::encoding(Assert::value(), 'ASCII')];
+
         yield 'ip 6' => [static fn(mixed $value, ?string $name): mixed => Guard::ip($value, 6, $name), Assert::ip(Assert::value(), 6)];
 
         yield 'ip 4' => [static fn(mixed $value, ?string $name): mixed => Guard::ip($value, 4, $name), Assert::ip(Assert::value(), 4)];
@@ -380,6 +395,7 @@ final class GuardTest extends TestCase
             'a@b.co', 'ż@b.co', 'f47ac10b-58cc-4372-a567-0e02b2c3d479', 'https://a.co/b?c', 'ftp://a.co', '127.0.0.1', '::1', 'a.co', 'urn:isbn:1', '../a',
             '2026-12-24', '24.12.2026', '31.02.2026', '2026-12-24T10:20:30Z', '10:20:30Z', 'P1D', '/a/b', '{}', 'aGk=', '01ARZ3NDEKTSV4RRFFQ69G5FAV',
             '01:23:45:67:89:ab', 'Europe/Moscow', 'hello-world-2', '#fff', '1.2.3', 'DE', 'EUR', 'en', 'DE89370400440532013000', '9783161484100', '316148410X',
+            '10.0.0.0/8', '2001:db8::/32', 'DEUTDEFF', "\xFF", [1 => 'a'],
         ];
     }
 }

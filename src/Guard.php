@@ -111,6 +111,24 @@ final class Guard
     }
 
     /**
+     * An array with the keys 0, 1, 2 and on.
+     *
+     * @psalm-assert list<mixed> $value
+     *
+     * @return list<mixed>
+     *
+     * @throws GuardException
+     */
+    public static function list(mixed $value, ?string $name = null): array
+    {
+        if (!\is_array($value) || !array_is_list($value)) {
+            self::refuse(Assert::isList(Assert::value()), $value, $name);
+        }
+
+        return $value;
+    }
+
+    /**
      * An object of any class.
      *
      * @psalm-assert object $value
@@ -587,6 +605,18 @@ final class Guard
     }
 
     /**
+     * Text whose bytes are right in the encoding, as mbstring names it.
+     *
+     * @psalm-assert string $value
+     *
+     * @throws GuardException
+     */
+    public static function encoding(mixed $value, string $encoding = 'UTF-8', ?string $name = null): string
+    {
+        return self::text(self::key('encoding', $encoding), static fn(Ref $text): Rule => Assert::encoding($text, $encoding), $value, $name);
+    }
+
+    /**
      * Matches the regular expression.
      *
      * @psalm-assert string $value
@@ -670,6 +700,22 @@ final class Guard
     public static function ip(mixed $value, ?int $version = null, ?string $name = null): string
     {
         return self::filled(self::key('ip', $version), static fn(Ref $text): Rule => Assert::ip($text, $version), $value, $name);
+    }
+
+    /**
+     * A range of addresses: "10.0.0.0/8".
+     *
+     * @psalm-assert non-empty-string $value
+     *
+     * @param null|4|6 $version
+     *
+     * @return non-empty-string
+     *
+     * @throws GuardException
+     */
+    public static function cidr(mixed $value, ?int $version = null, ?string $name = null): string
+    {
+        return self::filled(self::key('cidr', $version), static fn(Ref $text): Rule => Assert::cidr($text, $version), $value, $name);
     }
 
     /**
@@ -1014,6 +1060,20 @@ final class Guard
     public static function iban(mixed $value, ?string $name = null): string
     {
         return self::filled('iban', Assert::iban(...), $value, $name);
+    }
+
+    /**
+     * A BIC (SWIFT code) of a bank.
+     *
+     * @psalm-assert non-empty-string $value
+     *
+     * @return non-empty-string
+     *
+     * @throws GuardException
+     */
+    public static function bic(mixed $value, ?string $name = null): string
+    {
+        return self::filled('bic', Assert::bic(...), $value, $name);
     }
 
     /**
